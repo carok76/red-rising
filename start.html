@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Rising Books, Audiobooks &amp; Excerpts | Start Reading</title>
+<meta name="description" content="Pick your format — book, ebook or audiobook — read an excerpt, and get the latest on the Red Rising movie.">
+<script>document.documentElement.dataset.theme = localStorage.getItem("rr-theme") || "dark";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="start" data-flush-footer>
+
+<main>
+  <section class="page-hero">
+    <canvas class="dust"></canvas>
+    <div class="container" style="position:relative">
+      <div class="eyebrow">Your journey starts here</div>
+      <h1 class="serif">Begin the Saga</h1>
+      <p>Pick your format and dive into the Red Rising saga — then gear up like a Howler.</p>
+    </div>
+  </section>
+
+  <section class="block tight">
+    <div class="container">
+      <div class="grid">
+        <article class="card buy-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></div>
+          <h3>Books</h3>
+          <a class="btn btn-red btn-sm btn-block ext" target="_blank" rel="noopener" href="https://www.amazon.com/s?k=Red%20Rising%20Pierce%20Brown%20paperback&i=stripbooks">Amazon</a>
+          <a class="btn btn-ghost btn-sm btn-block ext" target="_blank" rel="noopener" href="https://www.powells.com/searchresults?keyword=Red%20Rising%20Pierce%20Brown">Powell's Books</a>
+        </article>
+        <article class="card buy-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <h3>Ebooks</h3>
+          <a class="btn btn-red btn-sm btn-block ext" target="_blank" rel="noopener" href="https://www.amazon.com/s?k=Red%20Rising%20Pierce%20Brown%20kindle&i=digital-text">Amazon</a>
+        </article>
+        <article class="card buy-card reveal">
+          <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+          <h3>Audiobooks</h3>
+          <a class="btn btn-red btn-sm btn-block ext" target="_blank" rel="noopener" href="https://www.amazon.com/s?k=Red%20Rising%20Pierce%20Brown%20audiobook&i=audible">Amazon</a>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-top:22px">
+        <article class="card reveal">
+          <div class="feat-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+          <h3>Official Merch</h3>
+          <p>Sigils, apparel and collectibles from Lit Escalates.</p>
+          <a class="btn btn-gold btn-sm ext" style="margin-top:18px" target="_blank" rel="noopener" href="https://www.lit-escalates.com/collections/red-rising">Shop Lit Escalates</a>
+        </article>
+        <article class="card reveal">
+          <div class="feat-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+          <h3>Read an Excerpt</h3>
+          <p>Not sure yet? Read the opening chapters from the publisher.</p>
+          <ul class="excerpt-list">
+            <li><a class="ext" target="_blank" rel="noopener" href="https://www.piercebrown.com/s/RED-RISING-excerpt.pdf">Red Rising</a></li>
+            <li><a class="ext" target="_blank" rel="noopener" href="https://www.piercebrown.com/redrisingsaga">Golden Son</a></li>
+            <li><a class="ext" target="_blank" rel="noopener" href="https://www.piercebrown.com/s/MORNINGSTAR-Excerpt-ybme.pdf">Morning Star</a></li>
+            <li><a class="ext" target="_blank" rel="noopener" href="https://insight.randomhouse.com/widget/v4/?author=Pierce%20Brown&height=860&isbn=9780425285930&refererURL=www.penguinrandomhouse.com&title=Iron%20Gold&width=600">Iron Gold</a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOVIE -->
+  <section class="movie" id="movie">
+    <svg class="spires" viewBox="0 0 600 360" aria-hidden="true">
+      <defs><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0d08"/><stop offset="1" stop-color="#0d0504"/></linearGradient></defs>
+      <path fill="url(#sp)" d="M0 360V300h30v-40h14v-60l8-30 8 30v60h20v40h26v-90h12l6-80 6 80h12v90h22V180l10-50 10 50v70h30v-60h18v-30l9-70 9 70v30h18v80h24V210h14l7-110 7 110h14v100h26v-50h20v-80l6-24 6 24v80h20v50h30v-40h18V170l10-60 10 60v90h16v40h30v60z"/>
+      <g fill="#ffb36b" opacity=".55"><rect x="198" y="210" width="3" height="5"/><rect x="345" y="240" width="3" height="5"/><rect x="345" y="270" width="3" height="5"/><rect x="452" y="220" width="3" height="5"/><rect x="98" y="270" width="3" height="5"/><rect x="530" y="200" width="3" height="5"/></g>
+    </svg>
+    <div class="container">
+      <div class="content reveal">
+        <div class="eyebrow" style="margin-bottom:6px">From page to screen · In development</div>
+        <h2 class="serif">Red Rising: The Movie</h2>
+        <p class="tagline">A Red miner. A Gold empire. A rebellion that could change everything.</p>
+        <p>Paramount is developing an adaptation of the first novel, with Francis Lawrence attached to direct, Justin Rhodes writing, and Pierce Brown executive producing.</p>
+        <a class="btn btn-red ext" target="_blank" rel="noopener" href="https://deadline.com/2026/10/red-rising-movie-francis-lawrence-to-direct-paramount-1237165870/">Read the film announcement</a>
+        <small>Backdrop is an original illustration for this fan site, not official movie imagery. Source: Deadline, October 2026.</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="site.js"></script>
+</body>
+</html>
