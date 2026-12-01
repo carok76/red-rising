@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Red Rising Character Are You? | Personality Quiz</title>
+<meta name="description" content="Five questions. One destiny. Find out which Red Rising character you are.">
+<script>document.documentElement.dataset.theme = localStorage.getItem("rr-theme") || "dark";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="character">
+
+<main>
+  <section class="page-hero">
+    <canvas class="dust"></canvas>
+    <div class="container" style="position:relative">
+      <div class="eyebrow">Quiz</div>
+      <h1 class="serif">Which Red Rising<br>Character Are You?</h1>
+      <p>Five questions. One destiny. Answer honestly — the Society is watching.</p>
+    </div>
+  </section>
+
+  <section class="block tight">
+    <div class="container">
+      <div class="quiz-card" id="quiz" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="block tight alt">
+    <div class="container">
+      <div class="section-head reveal"><h2 class="serif">The Reaper, His Allies &amp; Enemies</h2></div>
+      <div class="grid" id="cast"></div>
+      <p class="note">Character emblems are original designs for this fan site, not official artwork.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Each answer index maps to the character at the same index.
+  const CHARS = [
+    { name: "Darrow — The Reaper", ini: "D", c: ["#e0442f", "#3d0b08"], text: "Driven by love and justice, you rise against impossible odds and carry the weight of others on your shoulders." },
+    { name: "Mustang — Virginia au Augustus", ini: "M", c: ["#e8b443", "#3a2306"], text: "Brilliant and principled, you win with ideas before weapons and build things meant to last." },
+    { name: "Sevro — The Goblin", ini: "S", c: ["#b8962e", "#2a1a05"], text: "Chaotic, fiercely loyal and impossible to tame — your friends are your pack, and you'd burn worlds for them." },
+    { name: "Cassius — The Morning Knight", ini: "C", c: ["#d9b45a", "#3a2a0c"], text: "Honor is your compass. Charming and brave, you fight in the open even when the cost is everything." },
+    { name: "Adrius — The Jackal", ini: "J", c: ["#a07d2a", "#1a1104"], text: "Patient, calculating and three moves ahead. You never forget a slight, and you always collect." },
+    { name: "Roque — The Poet of Deimos", ini: "R", c: ["#c9a85c", "#2c2210"], text: "A thoughtful old soul who sees beauty in order — and is torn when duty and friendship collide." },
+  ];
+  const QUESTIONS = [
+    ["You're dropped into the Institute. What's your first move?", ["Unite the outcasts into an army", "Seize the castle through negotiation", "Steal everything and vanish into the woods", "Win honorably in open combat", "Circle quietly — the weak will reveal themselves", "Observe quietly and write it all down"]],
+    ["Pick your weapon.", ["A razor", "Words and alliances", "Wolf cloak and a knife", "A noble's sword", "A smile, a silver knife, and patience", "A fleet at my command"]],
+    ["What matters most to you?", ["Justice for my people", "A better, lasting peace", "My friends, always", "Honor and family", "Perfection, and the ruthlessness to defend it", "Duty, even when it breaks my heart"]],
+    ["Your friends describe you as…", ["Relentless", "Brilliant", "Unhinged (lovingly)", "Charming", "Magnetic — and a little frightening", "An old soul"]],
+    ["Facing betrayal, you…", ["Rise again, stronger", "Plan three steps ahead", "Get loud — then get even", "Question everything I believed", "Smile — and repay it slowly, in full", "Mourn the friendship, then do my duty"]],
+  ];
+  const WOLF = '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M3 3l7 6h12l7-6-2 11 3 4-7 3-3 6h-4l-3-6-7-3 3-4L3 3z"/></svg>';
+  const sigil = ch => `<div class="sigil" style="--c1:${ch.c[0]};--c2:${ch.c[1]}">${WOLF}<span class="initials">${ch.ini}</span></div>`;
+
+  const quiz = document.getElementById("quiz");
+  let step = 0, scores = [];
+  // Shuffle option order per question so the mapping isn't obvious, but keep each option's character index.
+  const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+
+  function renderQuestion() {
+    const [q, opts] = QUESTIONS[step];
+    const order = shuffle(opts.map((_, i) => i));
+    quiz.innerHTML = `<div class="fade-in">
+      <div class="progress"><span style="width:${step / QUESTIONS.length * 100}%"></span></div>
+      <div class="q-count">Question ${step + 1} of ${QUESTIONS.length}</div>
+      <h2 class="q-text">${q}</h2>
+      <div class="options">${order.map(i => `<button class="option" data-i="${i}">${opts[i]}</button>`).join("")}</div>
+    </div>`;
+    quiz.querySelectorAll(".option").forEach(b => b.addEventListener("click", () => {
+      scores[+b.dataset.i]++;
+      step++;
+      step < QUESTIONS.length ? renderQuestion() : renderResult();
+    }));
+  }
+  function renderResult() {
+    const best = Math.max(...scores);
+    const tied = scores.map((s, i) => s === best ? i : -1).filter(i => i >= 0);
+    const ch = CHARS[tied[Math.floor(Math.random() * tied.length)]];
+    quiz.innerHTML = `<div class="result fade-in">
+      <div class="progress"><span style="width:100%"></span></div>
+      ${sigil(ch)}
+      <div class="eyebrow" style="margin:0">You are</div>
+      <h2 class="serif">${ch.name}</h2>
+      <p>${ch.text}</p>
+      <button class="btn btn-red" id="again">Take it again</button>
+    </div>`;
+    document.getElementById("again").addEventListener("click", start);
+  }
+  function start() { step = 0; scores = CHARS.map(() => 0); renderQuestion(); }
+  start();
+
+  document.getElementById("cast").innerHTML = CHARS.map(ch => `
+    <article class="char reveal">${sigil(ch)}
+      <div class="char-body"><h3>${ch.name}</h3><p>${ch.text}</p></div>
+    </article>`).join("");
+</script>
+<script src="site.js"></script>
+</body>
+</html>

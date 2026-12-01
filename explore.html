@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Rising World: Planets, Colors &amp; Characters</title>
+<meta name="description" content="Explore the planets, the hierarchy of Colors and the main characters of Pierce Brown's Red Rising saga.">
+<script>document.documentElement.dataset.theme = localStorage.getItem("rr-theme") || "dark";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="explore">
+
+<main>
+  <section class="page-hero">
+    <canvas class="dust"></canvas>
+    <div class="container" style="position:relative">
+      <div class="eyebrow">The Society</div>
+      <h1 class="serif">Explore the World</h1>
+      <p>Seven hundred years after humanity spread across the solar system, the Society rules through an unbreakable hierarchy of Colors.</p>
+    </div>
+  </section>
+
+  <!-- PLANETS -->
+  <section class="block tight">
+    <div class="container">
+      <div class="section-head left reveal"><h2 class="serif">The Planets</h2></div>
+      <div class="grid" id="planets"></div>
+    </div>
+  </section>
+
+  <!-- COLORS -->
+  <section class="block tight alt">
+    <div class="container">
+      <div class="section-head left reveal">
+        <h2 class="serif">The Hierarchy of Colors</h2>
+        <p>From the top of the pyramid to its foundation.</p>
+      </div>
+      <svg class="pyramid reveal" id="pyramid" viewBox="0 0 600 520" role="img" aria-label="The Society's pyramid of Colors, with Gold at the top and Red at the base"></svg>
+      <div class="color-list" id="colors"></div>
+    </div>
+  </section>
+
+  <!-- CHARACTERS -->
+  <section class="block tight">
+    <div class="container">
+      <div class="section-head left reveal"><h2 class="serif">Main Characters</h2></div>
+      <div class="char-grid" id="characters"></div>
+      <p class="note">Character emblems are original designs for this fan site, not official artwork.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  const ICON = {
+    mars:    '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.5"/><circle cx="15" cy="14" r="2"/><path d="M7 16c1 .5 2 .5 3 0"/>',
+    luna:    '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    earth:   '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    mercury: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    rim:     '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/>',
+    venus:   '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+  };
+  const planets = [
+    ["mars", "Mars", "Darrow's home. Reds mine helium-3 deep beneath the surface, believing they terraform a dead world — while Golds live in luxury above."],
+    ["luna", "Luna", "The Moon and seat of the Society's power, home of the Sovereign Octavia au Lune and the glittering capital, Hyperion."],
+    ["earth", "Earth", "Humanity's cradle, now a subjugated world mined of its resources and largely forgotten by the ruling Golds."],
+    ["mercury", "Mercury", "A sun-scorched battlefield where the Rising wages some of its most desperate campaigns."],
+    ["rim", "The Rim", "Moons of Jupiter and Saturn ruled by independent-minded Golds who chafe against the Core's authority."],
+    ["venus", "Venus", "A wealthy Core world of pleasure gardens and old Gold families, critical to the Society's economy."],
+  ];
+  document.getElementById("planets").innerHTML = planets.map(([k, name, text]) => `
+    <article class="card reveal">
+      <div class="feat-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></div>
+      <h3 class="gold">${name}</h3><p>${text}</p>
+    </article>`).join("");
+
+  const COLORS = {
+    Gold:     ["#d4a017", "Rulers, warriors and statesmen — the apex of the Society."],
+    Silver:   ["#b8bcc4", "Financiers and businessmen."],
+    White:    ["#efebe3", "Priests, judges and arbiters of law."],
+    Copper:   ["#b87333", "Bureaucrats and administrators."],
+    Blue:     ["#2f6bd1", "Pilots and navigators of the fleets."],
+    Yellow:   ["#e6c830", "Doctors, scientists and researchers."],
+    Green:    ["#2e9e57", "Programmers and technicians."],
+    Violet:   ["#7d4cc2", "Artists and creators."],
+    Orange:   ["#e07a20", "Engineers and mechanics."],
+    Gray:     ["#7c7f85", "Soldiers and police."],
+    Brown:    ["#7a4e2d", "Servants and domestic workers."],
+    Obsidian: ["#26262c", "Giant warrior slaves raised in polar isolation."],
+    Pink:     ["#e58fb4", "Companions bred for pleasure."],
+    Red:      ["#c7261f", "Miners and laborers — the base of the pyramid."],
+  };
+  document.getElementById("colors").innerHTML = Object.entries(COLORS).map(([name, [hex, text]]) => `
+    <div class="color-row reveal"><span class="swatch" style="background:${hex}"></span>
+      <div><strong>${name}</strong><span>${text}</span></div></div>`).join("");
+
+  // Build the pyramid: six tiers, each split into its Colors
+  const tiers = [["Gold"], ["Silver", "White"], ["Copper", "Blue", "Yellow"], ["Green", "Violet", "Orange"], ["Gray", "Brown", "Obsidian", "Pink"], ["Red"]];
+  const apex = 10, base = 510, half = 285, cx = 300, gap = 4, th = (base - apex) / tiers.length;
+  const hw = y => (y - apex) / (base - apex) * half;
+  const lum = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; };
+  let svg = "";
+  tiers.forEach((row, i) => {
+    const y1 = apex + i * th + (i ? gap / 2 : 0), y2 = apex + (i + 1) * th - gap / 2;
+    const w1 = hw(y1), w2 = hw(y2);
+    row.forEach((name, j) => {
+      const n = row.length, f = k => k / n;
+      const tl = cx - w1 + 2 * w1 * f(j) + (j ? gap / 2 : 0), tr = cx - w1 + 2 * w1 * f(j + 1) - (j < n - 1 ? gap / 2 : 0);
+      const bl = cx - w2 + 2 * w2 * f(j) + (j ? gap / 2 : 0), br = cx - w2 + 2 * w2 * f(j + 1) - (j < n - 1 ? gap / 2 : 0);
+      const [hex, text] = COLORS[name];
+      const tx = (tl + tr + bl + br) / 4, ty = i === 0 ? y2 - th * .28 : (y1 + y2) / 2 + 5;
+      svg += `<g class="tier"><title>${name}: ${text}</title>
+        <polygon points="${tl},${y1} ${tr},${y1} ${br},${y2} ${bl},${y2}" fill="${hex}" stroke="rgba(255,255,255,.15)"/>
+        <text x="${tx}" y="${ty}" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="${i === 5 ? 22 : 14}"
+          fill="${lum(hex) > .6 ? '#1d1414' : '#fff'}">${name}</text></g>`;
+    });
+  });
+  document.getElementById("pyramid").innerHTML = svg;
+
+  const characters = [
+    ["Red", "Darrow of Lykos", "DL", "A Helldiver carved into a Gold to destroy the Society from within. Called the Reaper."],
+    ["Gold", "Virginia au Augustus", "VA", "Known as Mustang — brilliant, principled and the most dangerous mind in the room."],
+    ["Gold", "Sevro au Barca", "SB", "Wild, loyal and foul-mouthed leader of the Howlers. Darrow's fiercest friend."],
+    ["Obsidian", "Ragnar Volarus", "RV", "A towering warrior who seeks freedom for his people."],
+    ["Gold", "Cassius au Bellona", "CB", "Honorable, charming and torn between duty and justice."],
+    ["Gold", "Adrius au Augustus", "AA", "The Jackal — a cunning, merciless schemer and Mustang's twin."],
+    ["Red", "Eo of Lykos", "EL", "Darrow's wife, whose song and sacrifice spark the Rising."],
+    ["Gold", "Nero au Augustus", "NA", "ArchGovernor of Mars, the Society's most calculating patriarch."],
+    ["Gold", "Victra au Julii", "VJ", "Sharp-tongued and ruthless, a powerhouse of House Julii who proves her loyalty in blood."],
+    ["Gold", "Roque au Fabii", "RF", "The Poet of Deimos — a noble fleet commander torn between friendship and the old order."],
+    ["Gold", "Fitchner au Barca", "FB", "Sevro's father and the Sons of Ares' hidden blade — Ares himself."],
+    ["Red", "Dancer", "D", "The gentle rebel who pulled Darrow from the mines and gave the Rising its heart."],
+    ["Gold", "Octavia au Lune", "OL", "The Sovereign — cold, brilliant ruler of the Society from her throne on Luna."],
+  ];
+  const SIGIL = {
+    Red: ["#e0442f", "#3d0b08", "#ff6b55"],
+    Gold: ["#e8b443", "#3a2306", "#e0a83a"],
+    Obsidian: ["#5a5a66", "#0c0c10", "#a6a6b5"],
+  };
+  const WOLF = '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M3 3l7 6h12l7-6-2 11 3 4-7 3-3 6h-4l-3-6-7-3 3-4L3 3z"/></svg>';
+  document.getElementById("characters").innerHTML = characters.map(([color, name, ini, text]) => {
+    const [c1, c2, tag] = SIGIL[color];
+    return `<article class="char reveal">
+      <div class="sigil" style="--c1:${c1};--c2:${c2}">${WOLF}<span class="initials">${ini}</span></div>
+      <div class="char-body"><div class="tag" style="color:${tag}">${color}</div><h3>${name}</h3><p>${text}</p></div>
+    </article>`;
+  }).join("");
+</script>
+<script src="site.js"></script>
+</body>
+</html>

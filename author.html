@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierce Brown: Red Rising Author &amp; Books</title>
+<meta name="description" content="About Pierce Brown, the #1 New York Times bestselling author of the Red Rising saga, and the books in the series.">
+<script>document.documentElement.dataset.theme = localStorage.getItem("rr-theme") || "dark";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="author">
+
+<main>
+  <section class="page-hero">
+    <canvas class="dust"></canvas>
+    <div class="container" style="position:relative">
+      <div class="eyebrow">Pierce Brown</div>
+      <h1 class="serif">The Author</h1>
+      <p>The #1 New York Times bestselling author behind one of modern science fiction's most beloved sagas.</p>
+    </div>
+  </section>
+
+  <section class="block tight">
+    <div class="container author-grid">
+      <div class="prose reveal">
+        <h2 class="serif">About Pierce Brown</h2>
+        <p>Pierce Brown was born in 1988 in Denver, Colorado, and spent his childhood moving across the United States. He graduated from Pepperdine University in 2010 with degrees in economics and political science.</p>
+        <p>Before becoming a full-time writer, he worked at Disney's ABC Studios, as an NBC page, and on a U.S. Senate campaign — all while writing novels at night. After years of rejection, <strong>Red Rising</strong> was published in 2014 and became a phenomenon.</p>
+        <p>His work blends epic world-building with themes of class, power, rebellion and loyalty, drawing inspiration from Roman history, Greek mythology and classic war stories. The series has been translated into dozens of languages and won the Goodreads Choice Award for Best Science Fiction.</p>
+        <p>Brown lives in Los Angeles, where he continues to expand the Red Rising universe.</p>
+        <a class="link-red ext" href="https://www.piercebrown.com/" target="_blank" rel="noopener">Pierce Brown's official website</a>
+      </div>
+      <div class="emblem reveal" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+          <circle cx="60" cy="60" r="54" opacity=".5"/>
+          <circle cx="60" cy="60" r="46" opacity=".25"/>
+          <path d="M24 28l20 16h32l20-16-6 30 8 12-20 8-8 16H50l-8-16-20-8 8-12z" fill="currentColor" fill-opacity=".15"/>
+          <path d="M44 58l8 8-11-3zM76 58l3 5-11 3z" fill="currentColor"/>
+          <path d="M54 82h12M57 88h6"/>
+        </svg>
+        <div class="caption">Hail Reaper</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tight alt">
+    <div class="container">
+      <div class="section-head left reveal"><h2 class="serif">The Saga</h2></div>
+      <div class="books" id="books"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const books = [
+    ["Red Rising", 2014, "#c7261f", "#4a0b07"],
+    ["Golden Son", 2015, "#d9a227", "#4a3006"],
+    ["Morning Star", 2016, "#e0662a", "#4a1606"],
+    ["Iron Gold", 2019, "#8d8f96", "#26272c"],
+    ["Dark Age", 2019, "#5a2233", "#140608"],
+    ["Light Bringer", 2023, "#e8c35a", "#5a3b0b"],
+  ];
+  const WOLF = '<svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M3 3l7 6h12l7-6-2 11 3 4-7 3-3 6h-4l-3-6-7-3 3-4L3 3z"/></svg>';
+  document.getElementById("books").innerHTML = books.map(([t, y, c1, c2], i) => `
+    <div class="reveal"><div class="book" style="--c1:${c1};--c2:${c2}">
+      <span class="n">BOOK ${i + 1}</span>${WOLF}<span class="t">${t}</span><span class="y">${y}</span>
+    </div></div>`).join("");
+</script>
+<script src="site.js"></script>
+</body>
+</html>
