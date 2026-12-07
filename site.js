@@ -2,8 +2,7 @@
 (function () {
   const page = document.body.dataset.page || "home";
 
-  const LOGO = `<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-    <path d="M3 3l7 6h12l7-6-2 11 3 4-7 3-3 6h-4l-3-6-7-3 3-4L3 3zm8 11l3 3-4-1 1-2zm10 0l1 2-4 1 3-3z"/></svg>`;
+  const LOGO = `<img src="assets/logo-mark.png" alt="" width="27" height="28">`;
 
   const links = [
     ["home", "index.html", "Home"],

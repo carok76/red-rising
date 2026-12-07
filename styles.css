@@ -71,7 +71,7 @@ header {
 }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 52px; }
 .logo { display: flex; align-items: center; gap: 10px; font: 700 18px "Cinzel", serif; letter-spacing: .04em; }
-.logo svg { width: 26px; height: 26px; color: var(--red); }
+.logo img { width: 27px; height: 28px; display: block; }
 .nav-links { display: flex; gap: 28px; list-style: none; font-size: 14px; font-weight: 500; }
 .nav-links a { color: var(--text); opacity: .85; transition: color .2s, opacity .2s; }
 .nav-links a:hover, .nav-links a.active { color: var(--red); opacity: 1; }
@@ -237,6 +237,15 @@ footer.flush { margin-top: 0; }
   text-shadow: 0 4px 20px rgba(0,0,0,.45); letter-spacing: .04em;
 }
 .sigil svg { position: absolute; width: 70%; height: 70%; opacity: .14; color: #fff; }
+.sigil .mark { position: absolute; width: 62%; opacity: .16; filter: grayscale(1) brightness(3); }
+.sigil.tall { aspect-ratio: 4 / 5; }
+.portrait {
+  display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%;
+  background: #1a0f0d; transition: transform .5s ease;
+}
+.char:hover .portrait { transform: scale(1.04); }
+.char { isolation: isolate; }
+.char > .portrait, .char > .sigil { position: relative; z-index: 0; }
 .char-body { padding: 18px 20px 22px; }
 .tag { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .char-body h3 { font-size: 17px; margin: 4px 0 6px; }
@@ -253,15 +262,14 @@ footer.flush { margin-top: 0; }
 }
 .excerpt-list a:hover { border-color: var(--gold); color: var(--gold); }
 .movie {
-  position: relative; overflow: hidden; padding: 110px 0; border-top: 1px solid var(--border);
+  position: relative; overflow: hidden; padding: 130px 0; border-top: 1px solid var(--border);
   background:
-    linear-gradient(90deg, rgba(10,6,6,.96) 0%, rgba(10,6,6,.85) 45%, rgba(10,6,6,.2) 100%),
-    radial-gradient(circle at 82% 120%, #c2461f 0 26%, #8a2512 34%, transparent 35%),
-    radial-gradient(ellipse 70% 60% at 85% 70%, rgba(220,90,40,.55), transparent 70%),
-    linear-gradient(180deg, #1a0907, #3a120b 60%, #5a1c0f);
+    linear-gradient(90deg, rgba(10,6,6,.95) 0%, rgba(10,6,6,.82) 38%, rgba(10,6,6,.15) 75%, rgba(10,6,6,0) 100%),
+    linear-gradient(0deg, rgba(10,6,6,.55), transparent 30%),
+    url("assets/mars-landscape.webp") 65% center / cover no-repeat,
+    #1a0907;
   color: #f4ece6;
 }
-.movie .spires { position: absolute; right: 4%; bottom: 0; width: 46%; max-width: 560px; opacity: .85; }
 .movie .content { position: relative; max-width: 560px; }
 .movie h2 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; margin: 8px 0 16px; }
 .movie .tagline { font-size: 18px; margin-bottom: 18px; }
@@ -284,6 +292,13 @@ footer.flush { margin-top: 0; }
     linear-gradient(180deg, #1d0f0d, #0e0808);
 }
 .emblem svg { width: 62%; color: var(--gold); filter: drop-shadow(0 10px 30px rgba(0,0,0,.5)); }
+.author-photo { position: sticky; top: 90px; margin: 0; }
+.author-photo img {
+  display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px;
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.author-photo figcaption { color: var(--muted); font-size: 12.5px; margin-top: 12px; text-align: center; }
+.author-photo figcaption a { color: var(--red); }
 .emblem .caption { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; font: 700 22px "Cinzel", serif; color: #f4ece6; letter-spacing: .08em; }
 .books { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
 .book {
@@ -314,8 +329,11 @@ footer.flush { margin-top: 0; }
 .option:hover { border-color: var(--red); transform: translateX(3px); }
 .option:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .result { text-align: center; }
-.result .sigil { width: 140px; aspect-ratio: 1; border-radius: 50%; margin: 0 auto 22px; }
-.result .sigil .initials { font-size: 40px; }
+.result-portrait {
+  display: block; width: 180px; height: 180px; object-fit: cover; object-position: 50% 20%;
+  border-radius: 50%; margin: 0 auto 22px; border: 3px solid var(--gold);
+  box-shadow: 0 0 0 6px rgba(224,168,58,.15), 0 18px 40px rgba(0,0,0,.45);
+}
 .result h2 { font-size: clamp(26px, 4vw, 34px); margin: 6px 0 14px; }
 .result p { color: var(--muted); margin-bottom: 24px; }
 .fade-in { animation: fadeIn .45s ease; }
@@ -330,8 +348,10 @@ footer.flush { margin-top: 0; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .foot-grid { grid-template-columns: repeat(2, 1fr); }
   .author-grid { grid-template-columns: 1fr; }
-  .emblem { position: relative; top: 0; max-width: 380px; width: 100%; margin: 0 auto; }
-  .movie .spires { opacity: .35; width: 80%; }
+  .emblem, .author-photo { position: relative; top: 0; max-width: 380px; width: 100%; margin: 0 auto; }
+  .movie { background:
+    linear-gradient(0deg, rgba(10,6,6,.9) 0%, rgba(10,6,6,.75) 60%, rgba(10,6,6,.35) 100%),
+    url("assets/mars-landscape.webp") 70% center / cover no-repeat, #1a0907; }
 }
 @media (max-width: 720px) {
   .nav-links {
