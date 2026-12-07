@@ -10,6 +10,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:image" content="assets/logo.png">
 </head>
 <body data-page="character">
 
@@ -33,7 +36,7 @@
     <div class="container">
       <div class="section-head reveal"><h2 class="serif">The Reaper, His Allies &amp; Enemies</h2></div>
       <div class="grid" id="cast"></div>
-      <p class="note">Character emblems are original designs for this fan site, not official artwork.</p>
+      <p class="note">AI-generated fan portraits; not official Red Rising artwork.</p>
     </div>
   </section>
 </main>
@@ -41,12 +44,12 @@
 <script>
   // Each answer index maps to the character at the same index.
   const CHARS = [
-    { name: "Darrow — The Reaper", ini: "D", c: ["#e0442f", "#3d0b08"], text: "Driven by love and justice, you rise against impossible odds and carry the weight of others on your shoulders." },
-    { name: "Mustang — Virginia au Augustus", ini: "M", c: ["#e8b443", "#3a2306"], text: "Brilliant and principled, you win with ideas before weapons and build things meant to last." },
-    { name: "Sevro — The Goblin", ini: "S", c: ["#b8962e", "#2a1a05"], text: "Chaotic, fiercely loyal and impossible to tame — your friends are your pack, and you'd burn worlds for them." },
-    { name: "Cassius — The Morning Knight", ini: "C", c: ["#d9b45a", "#3a2a0c"], text: "Honor is your compass. Charming and brave, you fight in the open even when the cost is everything." },
-    { name: "Adrius — The Jackal", ini: "J", c: ["#a07d2a", "#1a1104"], text: "Patient, calculating and three moves ahead. You never forget a slight, and you always collect." },
-    { name: "Roque — The Poet of Deimos", ini: "R", c: ["#c9a85c", "#2c2210"], text: "A thoughtful old soul who sees beauty in order — and is torn when duty and friendship collide." },
+    { name: "Darrow — The Reaper", img: "darrow", text: "Driven by love and justice, you rise against impossible odds and carry the weight of others on your shoulders." },
+    { name: "Mustang — Virginia au Augustus", img: "mustang", text: "Brilliant and principled, you win with ideas before weapons and build things meant to last." },
+    { name: "Sevro — The Goblin", img: "sevro", text: "Chaotic, fiercely loyal and impossible to tame — your friends are your pack, and you'd burn worlds for them." },
+    { name: "Cassius — The Morning Knight", img: "cassius", text: "Honor is your compass. Charming and brave, you fight in the open even when the cost is everything." },
+    { name: "Adrius — The Jackal", img: "adrius", text: "Patient, calculating and three moves ahead. You never forget a slight, and you always collect." },
+    { name: "Roque — The Poet of Deimos", img: "roque", text: "A thoughtful old soul who sees beauty in order — and is torn when duty and friendship collide." },
   ];
   const QUESTIONS = [
     ["You're dropped into the Institute. What's your first move?", ["Unite the outcasts into an army", "Seize the castle through negotiation", "Steal everything and vanish into the woods", "Win honorably in open combat", "Circle quietly — the weak will reveal themselves", "Observe quietly and write it all down"]],
@@ -55,8 +58,10 @@
     ["Your friends describe you as…", ["Relentless", "Brilliant", "Unhinged (lovingly)", "Charming", "Magnetic — and a little frightening", "An old soul"]],
     ["Facing betrayal, you…", ["Rise again, stronger", "Plan three steps ahead", "Get loud — then get even", "Question everything I believed", "Smile — and repay it slowly, in full", "Mourn the friendship, then do my duty"]],
   ];
-  const WOLF = '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M3 3l7 6h12l7-6-2 11 3 4-7 3-3 6h-4l-3-6-7-3 3-4L3 3z"/></svg>';
-  const sigil = ch => `<div class="sigil" style="--c1:${ch.c[0]};--c2:${ch.c[1]}">${WOLF}<span class="initials">${ch.ini}</span></div>`;
+  const portrait = (ch, cls = "portrait", lazy = true) =>
+    `<img class="${cls}" src="assets/characters/${ch.img}.webp" alt="Painted fan portrait of ${ch.name.split(" — ")[0]}"${lazy ? ' loading="lazy"' : ""} width="768" height="1024">`;
+  // Load the result portraits up front so the result card shows its picture at once.
+  CHARS.forEach(ch => { new Image().src = `assets/characters/${ch.img}.webp`; });
 
   const quiz = document.getElementById("quiz");
   let step = 0, scores = [];
@@ -84,7 +89,7 @@
     const ch = CHARS[tied[Math.floor(Math.random() * tied.length)]];
     quiz.innerHTML = `<div class="result fade-in">
       <div class="progress"><span style="width:100%"></span></div>
-      ${sigil(ch)}
+      ${portrait(ch, "result-portrait", false)}
       <div class="eyebrow" style="margin:0">You are</div>
       <h2 class="serif">${ch.name}</h2>
       <p>${ch.text}</p>
@@ -96,7 +101,7 @@
   start();
 
   document.getElementById("cast").innerHTML = CHARS.map(ch => `
-    <article class="char reveal">${sigil(ch)}
+    <article class="char reveal">${portrait(ch)}
       <div class="char-body"><h3>${ch.name}</h3><p>${ch.text}</p></div>
     </article>`).join("");
 </script>
