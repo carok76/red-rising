@@ -15,7 +15,7 @@
   const header = document.createElement("header");
   header.innerHTML = `
     <nav class="container nav">
-      <a href="index.html" class="logo" aria-label="Red Rising home">${LOGO} RED RISING</a>
+      <a href="index.html" class="logo" aria-label="Red Rising home">${LOGO} Red Rising</a>
       <ul class="nav-links" id="navLinks">
         ${links.map(([id, href, label]) =>
           `<li><a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${label}</a></li>`).join("")}
@@ -24,8 +24,8 @@
         <button class="icon-btn" id="themeBtn" aria-label="Toggle light and dark theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <a href="start.html" class="btn btn-red btn-sm">Start Reading</a>
-        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+        <a href="start.html" class="btn btn-primary btn-sm">Start Reading</a>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
@@ -33,7 +33,6 @@
   document.body.prepend(header);
 
   const footer = document.createElement("footer");
-  if (document.body.dataset.flushFooter !== undefined) footer.className = "flush";
   footer.innerHTML = `
     <div class="container">
       <div class="foot-grid">
@@ -64,8 +63,8 @@
   cookie.innerHTML = `
     <span>We use privacy-friendly analytics to understand how visitors use this site. Read our <a href="#" data-privacy>privacy policy</a>.</span>
     <div class="actions">
-      <button class="btn btn-ghost btn-sm" data-consent="declined">Decline</button>
-      <button class="btn btn-red btn-sm" data-consent="accepted">Accept</button>
+      <button class="btn btn-outline btn-sm" data-consent="declined">Decline</button>
+      <button class="btn btn-primary btn-sm" data-consent="accepted">Accept</button>
     </div>`;
   document.body.append(cookie);
 
@@ -78,7 +77,8 @@
 
   // Mobile menu
   const nav = document.getElementById("navLinks");
-  document.getElementById("menuBtn").addEventListener("click", () => nav.classList.toggle("open"));
+  const menuBtn = document.getElementById("menuBtn");
+  menuBtn.addEventListener("click", () => menuBtn.setAttribute("aria-expanded", nav.classList.toggle("open")));
 
   // Cookie banner
   if (!localStorage.getItem("rr-consent")) setTimeout(() => cookie.classList.add("show"), 700);
@@ -96,7 +96,7 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.1 });
   document.querySelectorAll(".reveal").forEach((el, i) => {
-    el.style.transitionDelay = (i % 4) * 70 + "ms";
+    el.style.transitionDelay = (i % 4) * 40 + "ms";
     io.observe(el);
   });
 
@@ -126,7 +126,7 @@
         if (m.y < 0) m.y = H; if (m.y > H) m.y = 0;
         ctx.beginPath();
         ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = m.gold ? `rgba(224,168,58,${m.a})` : `rgba(220,70,50,${m.a})`;
+        ctx.fillStyle = m.gold ? `rgba(251,185,122,${m.a})` : `rgba(242,99,59,${m.a})`;
         ctx.fill();
       }
       if (!reduce) requestAnimationFrame(draw);

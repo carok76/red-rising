@@ -8,7 +8,7 @@
 <script>document.documentElement.dataset.theme = localStorage.getItem("rr-theme") || "dark";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Recursive:wght@400..600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -18,23 +18,22 @@
 
 <main>
   <section class="page-hero">
-    <canvas class="dust"></canvas>
-    <div class="container" style="position:relative">
+    <div class="container">
       <div class="eyebrow">Pierce Brown</div>
-      <h1 class="serif">The Author</h1>
+      <h1>The Author</h1>
       <p>The #1 New York Times bestselling author behind one of modern science fiction's most beloved sagas.</p>
     </div>
   </section>
 
-  <section class="block tight">
+  <section class="block">
     <div class="container author-grid">
       <div class="prose reveal">
-        <h2 class="serif">About Pierce Brown</h2>
+        <h2>About Pierce Brown</h2>
         <p>Pierce Brown was born in 1988 in Denver, Colorado, and spent his childhood moving across the United States. He graduated from Pepperdine University in 2010 with degrees in economics and political science.</p>
         <p>Before becoming a full-time writer, he worked at Disney's ABC Studios, as an NBC page, and on a U.S. Senate campaign — all while writing novels at night. After years of rejection, <strong>Red Rising</strong> was published in 2014 and became a phenomenon.</p>
         <p>His work blends epic world-building with themes of class, power, rebellion and loyalty, drawing inspiration from Roman history, Greek mythology and classic war stories. The series has been translated into dozens of languages and won the Goodreads Choice Award for Best Science Fiction.</p>
         <p>Brown lives in Los Angeles, where he continues to expand the Red Rising universe.</p>
-        <a class="link-red ext" href="https://www.piercebrown.com/" target="_blank" rel="noopener">Pierce Brown's official website</a>
+        <a class="link ext" href="https://www.piercebrown.com/" target="_blank" rel="noopener">Pierce Brown's official website</a>
       </div>
       <figure class="author-photo reveal">
         <img src="assets/author.webp" alt="Painted fan portrait of Pierce Brown" width="768" height="1024">
@@ -43,9 +42,9 @@
     </div>
   </section>
 
-  <section class="block tight alt">
+  <section class="block alt">
     <div class="container">
-      <div class="section-head left reveal"><h2 class="serif">The Saga</h2></div>
+      <div class="section-head left reveal"><h2>The Saga</h2></div>
       <div class="books" id="books"></div>
     </div>
   </section>
@@ -53,17 +52,16 @@
 
 <script>
   const books = [
-    ["Red Rising", 2014, "#c7261f", "#4a0b07"],
-    ["Golden Son", 2015, "#d9a227", "#4a3006"],
-    ["Morning Star", 2016, "#e0662a", "#4a1606"],
-    ["Iron Gold", 2019, "#8d8f96", "#26272c"],
-    ["Dark Age", 2019, "#5a2233", "#140608"],
-    ["Light Bringer", 2023, "#e8c35a", "#5a3b0b"],
+    ["Red Rising", 2014, "#9E2E10", "#3A0F04"],
+    ["Golden Son", 2015, "#85531E", "#321C06"],
+    ["Morning Star", 2016, "#B93D1A", "#4A1606"],
+    ["Iron Gold", 2019, "#6B5F5C", "#291C1A"],
+    ["Dark Age", 2019, "#59413B", "#160B09"],
+    ["Light Bringer", 2023, "#95601F", "#4B2800"],
   ];
-  const WOLF = '<svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M3 3l7 6h12l7-6-2 11 3 4-7 3-3 6h-4l-3-6-7-3 3-4L3 3z"/></svg>';
   document.getElementById("books").innerHTML = books.map(([t, y, c1, c2], i) => `
     <div class="reveal"><div class="book" style="--c1:${c1};--c2:${c2}">
-      <span class="n">BOOK ${i + 1}</span>${WOLF}<span class="t">${t}</span><span class="y">${y}</span>
+      <span class="n">Book ${i + 1}</span><span class="t">${t}</span><span class="y">${y}</span>
     </div></div>`).join("");
 </script>
 <script src="site.js"></script>

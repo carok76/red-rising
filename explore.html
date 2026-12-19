@@ -8,7 +8,7 @@
 <script>document.documentElement.dataset.theme = localStorage.getItem("rr-theme") || "dark";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Recursive:wght@400..600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -18,27 +18,26 @@
 
 <main>
   <section class="page-hero">
-    <canvas class="dust"></canvas>
-    <div class="container" style="position:relative">
+    <div class="container">
       <div class="eyebrow">The Society</div>
-      <h1 class="serif">Explore the World</h1>
+      <h1>Explore the World</h1>
       <p>Seven hundred years after humanity spread across the solar system, the Society rules through an unbreakable hierarchy of Colors.</p>
     </div>
   </section>
 
   <!-- PLANETS -->
-  <section class="block tight">
+  <section class="block">
     <div class="container">
-      <div class="section-head left reveal"><h2 class="serif">The Planets</h2></div>
+      <div class="section-head left reveal"><h2>The Planets</h2></div>
       <div class="grid" id="planets"></div>
     </div>
   </section>
 
   <!-- COLORS -->
-  <section class="block tight alt">
+  <section class="block alt">
     <div class="container">
       <div class="section-head left reveal">
-        <h2 class="serif">The Hierarchy of Colors</h2>
+        <h2>The Hierarchy of Colors</h2>
         <p>From the top of the pyramid to its foundation.</p>
       </div>
       <figure class="pyramid reveal">
@@ -51,9 +50,9 @@
   </section>
 
   <!-- CHARACTERS -->
-  <section class="block tight">
+  <section class="block">
     <div class="container">
-      <div class="section-head left reveal"><h2 class="serif">Main Characters</h2></div>
+      <div class="section-head left reveal"><h2>Main Characters</h2></div>
       <div class="char-grid" id="characters"></div>
       <p class="note">AI-generated fan portraits; not official Red Rising artwork.</p>
     </div>
@@ -80,7 +79,7 @@
   document.getElementById("planets").innerHTML = planets.map(([k, name, text]) => `
     <article class="card reveal">
       <div class="feat-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></div>
-      <h3 class="gold">${name}</h3><p>${text}</p>
+      <h3>${name}</h3><p>${text}</p>
     </article>`).join("");
 
   const COLORS = {
@@ -103,38 +102,27 @@
     <div class="color-row reveal"><span class="swatch" style="background:${hex}"></span>
       <div><strong>${name}</strong><span>${text}</span></div></div>`).join("");
 
-
   const characters = [
-    // [Color, name, portrait file (null = emblem with initials), initials, description]
-    ["Red", "Darrow of Lykos", "darrow", "DL", "A Helldiver carved into a Gold to destroy the Society from within. Called the Reaper."],
-    ["Gold", "Virginia au Augustus", "mustang", "VA", "Known as Mustang — brilliant, principled and the most dangerous mind in the room."],
-    ["Gold", "Sevro au Barca", "sevro", "SB", "Wild, loyal and foul-mouthed leader of the Howlers. Darrow's fiercest friend."],
-    ["Obsidian", "Ragnar Volarus", "ragnar", "RV", "A towering warrior who seeks freedom for his people."],
-    ["Gold", "Cassius au Bellona", "cassius", "CB", "Honorable, charming and torn between duty and justice."],
-    ["Gold", "Adrius au Augustus", "adrius", "AA", "The Jackal — a cunning, merciless schemer and Mustang's twin."],
-    ["Red", "Eo of Lykos", "eo", "EL", "Darrow's wife, whose song and sacrifice spark the Rising."],
-    ["Gold", "Nero au Augustus", "nero", "NA", "ArchGovernor of Mars, the Society's most calculating patriarch."],
-    ["Gold", "Victra au Julii", "victra", "VJ", "Sharp-tongued and ruthless, a powerhouse of House Julii who proves her loyalty in blood."],
-    ["Gold", "Roque au Fabii", "roque", "RF", "The Poet of Deimos — a noble fleet commander torn between friendship and the old order."],
-    ["Gold", "Fitchner au Barca", "fitchner", "FB", "Sevro's father and the Sons of Ares' hidden blade — Ares himself."],
-    ["Red", "Dancer", "dancer", "D", "The gentle rebel who pulled Darrow from the mines and gave the Rising its heart."],
-    ["Gold", "Octavia au Lune", "octavia", "OL", "The Sovereign — cold, brilliant ruler of the Society from her throne on Luna."],
+    // [Color, name, portrait file, description]
+    ["Red", "Darrow of Lykos", "darrow", "A Helldiver carved into a Gold to destroy the Society from within. Called the Reaper."],
+    ["Gold", "Virginia au Augustus", "mustang", "Known as Mustang — brilliant, principled and the most dangerous mind in the room."],
+    ["Gold", "Sevro au Barca", "sevro", "Wild, loyal and foul-mouthed leader of the Howlers. Darrow's fiercest friend."],
+    ["Obsidian", "Ragnar Volarus", "ragnar", "A towering warrior who seeks freedom for his people."],
+    ["Gold", "Cassius au Bellona", "cassius", "Honorable, charming and torn between duty and justice."],
+    ["Gold", "Adrius au Augustus", "adrius", "The Jackal — a cunning, merciless schemer and Mustang's twin."],
+    ["Red", "Eo of Lykos", "eo", "Darrow's wife, whose song and sacrifice spark the Rising."],
+    ["Gold", "Nero au Augustus", "nero", "ArchGovernor of Mars, the Society's most calculating patriarch."],
+    ["Gold", "Victra au Julii", "victra", "Sharp-tongued and ruthless, a powerhouse of House Julii who proves her loyalty in blood."],
+    ["Gold", "Roque au Fabii", "roque", "The Poet of Deimos — a noble fleet commander torn between friendship and the old order."],
+    ["Gold", "Fitchner au Barca", "fitchner", "Sevro's father and the Sons of Ares' hidden blade — Ares himself."],
+    ["Red", "Dancer", "dancer", "The gentle rebel who pulled Darrow from the mines and gave the Rising its heart."],
+    ["Gold", "Octavia au Lune", "octavia", "The Sovereign — cold, brilliant ruler of the Society from her throne on Luna."],
   ];
-  const SIGIL = {
-    Red: ["#e0442f", "#3d0b08", "#ff6b55"],
-    Gold: ["#e8b443", "#3a2306", "#e0a83a"],
-    Obsidian: ["#5a5a66", "#0c0c10", "#a6a6b5"],
-  };
-  document.getElementById("characters").innerHTML = characters.map(([color, name, img, ini, text]) => {
-    const [c1, c2, tag] = SIGIL[color];
-    const pic = img
-      ? `<img class="portrait" src="assets/characters/${img}.webp" alt="Painted fan portrait of ${name}" loading="lazy" width="768" height="1024">`
-      : `<div class="sigil tall" style="--c1:${c1};--c2:${c2}"><img class="mark" src="assets/logo-mark.png" alt=""><span class="initials">${ini}</span></div>`;
-    return `<article class="char reveal">
-      ${pic}
-      <div class="char-body"><div class="tag" style="color:${tag}">${color}</div><h3>${name}</h3><p>${text}</p></div>
-    </article>`;
-  }).join("");
+  document.getElementById("characters").innerHTML = characters.map(([color, name, img, text]) => `
+    <article class="char reveal">
+      <img class="portrait" src="assets/characters/${img}.webp" alt="Painted fan portrait of ${name}" loading="lazy" width="768" height="1024">
+      <div class="char-body"><div class="tag tag-${color.toLowerCase()}">${color}</div><h3>${name}</h3><p>${text}</p></div>
+    </article>`).join("");
 </script>
 <script src="site.js"></script>
 </body>
