@@ -136,7 +136,7 @@ header {
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
   margin-top: calc(-1 * var(--nav-h));
-  height: clamp(720px, 100svh, 1080px);
+  min-height: clamp(520px, 100svh, 1080px); /* never taller than the window, so the buttons stay in view */
   display: flex; align-items: flex-end; text-align: center;
   background: #160B09; color: #F5DDD9;
 }
@@ -149,7 +149,7 @@ header {
   background: linear-gradient(180deg, transparent 38%, rgba(22,11,9,.62) 60%, rgba(22,11,9,.86) 100%);
 }
 .dust { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-.hero .container { width: 100%; padding-bottom: 48px; }
+.hero .container { width: 100%; padding-top: calc(var(--nav-h) + 16px); padding-bottom: 48px; }
 .hero .eyebrow { color: #FBB97A; margin-bottom: var(--gap-sm); }
 .hero h1 { font-size: 80px; line-height: 84px; font-weight: 700; letter-spacing: 2px; }
 .hero h1 .r { color: #FFB5A0; }
@@ -235,6 +235,14 @@ footer { background: var(--surface-lowest); padding: var(--section) 0 var(--gap-
   transition: transform var(--enter), visibility 280ms;
 }
 .cookie.show { transform: translate(-50%, 0); visibility: visible; }
+/* On the home page it sits under the nav, so it never covers the hero buttons. */
+[data-page="home"] .cookie {
+  top: calc(var(--nav-h) + 12px); bottom: auto; left: auto; right: 16px; z-index: 40;
+  width: min(360px, calc(100% - 32px)); flex-direction: column; align-items: stretch; gap: 12px;
+  font-size: 14px; line-height: 20px; transform: translateX(110%);
+}
+[data-page="home"] .cookie.show { transform: none; }
+[data-page="home"] .cookie .actions { justify-content: flex-end; }
 .cookie a { color: var(--secondary); text-decoration: underline; }
 .cookie .actions { display: flex; gap: var(--gap-sm); flex-shrink: 0; }
 
@@ -333,6 +341,14 @@ footer { background: var(--surface-lowest); padding: var(--section) 0 var(--gap-
   .hero h1 { font-size: 64px; line-height: 66px; }
   .hero .container { padding-bottom: 32px; }
 }
+@media (max-height: 740px) and (min-width: 721px) {
+  .hero h1 { font-size: 56px; line-height: 58px; }
+  .hero .lead { max-width: 800px; margin: 12px auto 20px; }
+}
+@media (max-height: 600px) and (min-width: 721px) {
+  .hero h1 { font-size: 44px; line-height: 46px; letter-spacing: 1px; }
+  .hero .container { padding-bottom: 24px; }
+}
 @media (max-width: 1080px) {
   .char-grid { grid-template-columns: repeat(3, 1fr); }
   .books { grid-template-columns: repeat(3, 1fr); }
@@ -352,7 +368,6 @@ footer { background: var(--surface-lowest); padding: var(--section) 0 var(--gap-
 }
 @media (max-width: 720px) {
   :root { --page-margin: 20px; --nav-h: 64px; }
-  .hero { height: clamp(640px, 100svh, 900px); }
   .hero h1, .page-hero h1 { font-size: 32px; line-height: 36px; letter-spacing: .5px; }
   .hero h1 { font-size: 40px; line-height: 44px; }
   .hero .lead { font-size: 15px; line-height: 24px; }
@@ -381,4 +396,10 @@ footer { background: var(--surface-lowest); padding: var(--section) 0 var(--gap-
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
   .reveal { opacity: 1; transform: none; }
+}
+@media (max-width: 720px) and (max-height: 700px) {
+  .hero-ctas { gap: var(--gap-sm); }
+  .hero-ctas .btn { padding: 10px 16px; font-size: 14px; line-height: 20px; }
+  .hero .lead { margin: 12px auto 16px; }
+  .hero .container { padding-bottom: 24px; }
 }
