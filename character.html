@@ -8,7 +8,7 @@
 <script>document.documentElement.dataset.theme = localStorage.getItem("rr-theme") || "dark";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Recursive:wght@400..600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -18,23 +18,22 @@
 
 <main>
   <section class="page-hero">
-    <canvas class="dust"></canvas>
-    <div class="container" style="position:relative">
+    <div class="container">
       <div class="eyebrow">Quiz</div>
-      <h1 class="serif">Which Red Rising<br>Character Are You?</h1>
+      <h1>Which Red Rising<br>Character Are You?</h1>
       <p>Five questions. One destiny. Answer honestly — the Society is watching.</p>
     </div>
   </section>
 
-  <section class="block tight">
+  <section class="block">
     <div class="container">
       <div class="quiz-card" id="quiz" aria-live="polite"></div>
     </div>
   </section>
 
-  <section class="block tight alt">
+  <section class="block alt">
     <div class="container">
-      <div class="section-head reveal"><h2 class="serif">The Reaper, His Allies &amp; Enemies</h2></div>
+      <div class="section-head reveal"><h2>The Reaper, His Allies &amp; Enemies</h2></div>
       <div class="grid" id="cast"></div>
       <p class="note">AI-generated fan portraits; not official Red Rising artwork.</p>
     </div>
@@ -90,10 +89,10 @@
     quiz.innerHTML = `<div class="result fade-in">
       <div class="progress"><span style="width:100%"></span></div>
       ${portrait(ch, "result-portrait", false)}
-      <div class="eyebrow" style="margin:0">You are</div>
-      <h2 class="serif">${ch.name}</h2>
+      <div class="eyebrow">You are</div>
+      <h2>${ch.name}</h2>
       <p>${ch.text}</p>
-      <button class="btn btn-red" id="again">Take it again</button>
+      <button class="btn btn-primary" id="again">Take It Again</button>
     </div>`;
     document.getElementById("again").addEventListener("click", start);
   }
