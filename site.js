@@ -21,36 +21,44 @@
           `<li><a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${label}</a></li>`).join("")}
       </ul>
       <div class="nav-right">
-        <button class="icon-btn" id="themeBtn" aria-label="Toggle light and dark theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <button class="icon-btn" id="themeBtn" aria-label="Switch to light theme">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
         <a href="start.html" class="btn btn-primary btn-sm">Start Reading</a>
         <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </nav>`;
   document.body.prepend(header);
 
+  // Skip link: the first thing a keyboard user reaches on every page.
+  const main = document.querySelector("main");
+  main.id = "main";
+  main.tabIndex = -1;
+  const skip = document.createElement("a");
+  skip.className = "skip-link";
+  skip.href = "#main";
+  skip.textContent = "Skip to main content";
+  document.body.prepend(skip);
+
   const footer = document.createElement("footer");
   footer.innerHTML = `
     <div class="container">
       <div class="foot-grid">
-        <div><h4>Product</h4><ul><li><a href="start.html">Begin the Saga</a></li></ul></div>
-        <div><h4>Behind the scenes</h4><ul>
+        <div><h2 class="foot-title">Product</h2><ul><li><a href="start.html">Begin the Saga</a></li></ul></div>
+        <div><h2 class="foot-title">Behind the scenes</h2><ul>
           <li><a href="index.html">About</a></li><li><a href="author.html">The Author</a></li>
           <li><a href="newsletter.html">Newsletter</a></li><li><a href="https://www.piercebrown.com/" target="_blank" rel="noopener">Contact</a></li></ul></div>
-        <div><h4>Resources</h4><ul>
+        <div><h2 class="foot-title">Resources</h2><ul>
           <li><a href="explore.html">Explore the World</a></li><li><a href="character.html">Character Quiz</a></li>
           <li><a href="start.html">Begin the Saga</a></li></ul></div>
-        <div><h4>Legal</h4><ul><li><a href="#" data-privacy>Privacy</a></li></ul></div>
+        <div><h2 class="foot-title">Legal</h2><ul><li><button type="button" class="link-btn" data-privacy>Privacy</button></li></ul></div>
       </div>
       <div class="foot-bottom">
         <span>© ${new Date().getFullYear()} Red Rising fan site. Red Rising and its characters belong to Pierce Brown and his publishers.</span>
         <div class="socials">
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
-          <a href="https://github.com/carok76/red-rising" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+          <a href="https://github.com/carok76/red-rising" aria-label="This site on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
         </div>
       </div>
     </div>`;
@@ -58,10 +66,10 @@
 
   const cookie = document.createElement("div");
   cookie.className = "cookie";
-  cookie.setAttribute("role", "dialog");
+  cookie.setAttribute("role", "region");
   cookie.setAttribute("aria-label", "Cookie consent");
   cookie.innerHTML = `
-    <span>We use privacy-friendly analytics to understand how visitors use this site. Read our <a href="#" data-privacy>privacy policy</a>.</span>
+    <span>We use privacy-friendly analytics to understand how visitors use this site. Read our <button type="button" class="link-btn" data-privacy>privacy policy</button>.</span>
     <div class="actions">
       <button class="btn btn-outline btn-sm" data-consent="declined">Decline</button>
       <button class="btn btn-primary btn-sm" data-consent="accepted">Accept</button>
@@ -70,15 +78,33 @@
 
   // Theme toggle (initial theme is set by the inline script in <head>)
   const root = document.documentElement;
-  document.getElementById("themeBtn").addEventListener("click", () => {
+  const themeBtn = document.getElementById("themeBtn");
+  const labelTheme = () => themeBtn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  labelTheme();
+  themeBtn.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     localStorage.setItem("rr-theme", root.dataset.theme);
+    labelTheme();
   });
 
   // Mobile menu
   const nav = document.getElementById("navLinks");
   const menuBtn = document.getElementById("menuBtn");
-  menuBtn.addEventListener("click", () => menuBtn.setAttribute("aria-expanded", nav.classList.toggle("open")));
+  const setMenu = open => { nav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); };
+  menuBtn.addEventListener("click", () => {
+    const open = !nav.classList.contains("open");
+    setMenu(open);
+    // The links come before this button in the page, so move focus into the menu.
+    if (open) nav.querySelector("a").focus();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+  });
+
+  // Tell screen reader users which links open a new tab.
+  document.querySelectorAll('a[target="_blank"]').forEach(a => {
+    a.insertAdjacentHTML("beforeend", '<span class="sr-only"> (opens in a new tab)</span>');
+  });
 
   // Cookie banner
   if (!localStorage.getItem("rr-consent")) setTimeout(() => cookie.classList.add("show"), 700);
@@ -102,7 +128,11 @@
 
   // Drifting Martian dust on any <canvas class="dust">
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The dust drifts for a few seconds, then slows to a stop, so nothing keeps moving
+  // beside the text (WCAG 2.2.2). With reduced motion it never moves.
   document.querySelectorAll("canvas.dust").forEach(c => {
+    c.setAttribute("aria-hidden", "true");
+    const t0 = performance.now();
     const ctx = c.getContext("2d");
     let W, H, motes = [];
     const dpr = devicePixelRatio || 1;
@@ -118,10 +148,12 @@
         gold: Math.random() < .35,
       }));
     }
-    function draw() {
+    function draw(now = t0) {
+      const t = (now - t0) / 1000;
+      const speed = t < 3.5 ? 1 : Math.max(0, 1 - (t - 3.5) / 1.3);
       ctx.clearRect(0, 0, W, H);
       for (const m of motes) {
-        m.x += m.vx; m.y += m.vy;
+        m.x += m.vx * speed; m.y += m.vy * speed;
         if (m.x > W) m.x = 0;
         if (m.y < 0) m.y = H; if (m.y > H) m.y = 0;
         ctx.beginPath();
@@ -129,9 +161,9 @@
         ctx.fillStyle = m.gold ? `rgba(251,185,122,${m.a})` : `rgba(242,99,59,${m.a})`;
         ctx.fill();
       }
-      if (!reduce) requestAnimationFrame(draw);
+      if (!reduce && speed > 0) requestAnimationFrame(draw);
     }
     size(); draw();
-    addEventListener("resize", size);
+    addEventListener("resize", () => { size(); draw(t0 - 10000); });
   });
 })();

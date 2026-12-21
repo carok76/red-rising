@@ -27,7 +27,7 @@
 
   <section class="block">
     <div class="container">
-      <div class="quiz-card" id="quiz" aria-live="polite"></div>
+      <div class="quiz-card" id="quiz"></div>
     </div>
   </section>
 
@@ -67,13 +67,18 @@
   // Shuffle option order per question so the mapping isn't obvious, but keep each option's character index.
   const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 
+  // After each answer the card is redrawn, so move keyboard and screen reader focus
+  // to its new heading instead of leaving it on a button that no longer exists.
+  let focusNext = false;
+  const focusHeading = () => { if (focusNext) quiz.querySelector("h2").focus(); focusNext = true; };
+
   function renderQuestion() {
     const [q, opts] = QUESTIONS[step];
     const order = shuffle(opts.map((_, i) => i));
     quiz.innerHTML = `<div class="fade-in">
-      <div class="progress"><span style="width:${step / QUESTIONS.length * 100}%"></span></div>
-      <div class="q-count">Question ${step + 1} of ${QUESTIONS.length}</div>
-      <h2 class="q-text">${q}</h2>
+      <div class="progress" aria-hidden="true"><span style="width:${step / QUESTIONS.length * 100}%"></span></div>
+      <div class="q-count" aria-hidden="true">Question ${step + 1} of ${QUESTIONS.length}</div>
+      <h2 class="q-text" tabindex="-1"><span class="sr-only">Question ${step + 1} of ${QUESTIONS.length}: </span>${q}</h2>
       <div class="options">${order.map(i => `<button class="option" data-i="${i}">${opts[i]}</button>`).join("")}</div>
     </div>`;
     quiz.querySelectorAll(".option").forEach(b => b.addEventListener("click", () => {
@@ -81,20 +86,21 @@
       step++;
       step < QUESTIONS.length ? renderQuestion() : renderResult();
     }));
+    focusHeading();
   }
   function renderResult() {
     const best = Math.max(...scores);
     const tied = scores.map((s, i) => s === best ? i : -1).filter(i => i >= 0);
     const ch = CHARS[tied[Math.floor(Math.random() * tied.length)]];
     quiz.innerHTML = `<div class="result fade-in">
-      <div class="progress"><span style="width:100%"></span></div>
+      <div class="progress" aria-hidden="true"><span style="width:100%"></span></div>
       ${portrait(ch, "result-portrait", false)}
-      <div class="eyebrow">You are</div>
-      <h2>${ch.name}</h2>
+      <h2 tabindex="-1"><span class="eyebrow">You are </span>${ch.name}</h2>
       <p>${ch.text}</p>
       <button class="btn btn-primary" id="again">Take It Again</button>
     </div>`;
     document.getElementById("again").addEventListener("click", start);
+    focusHeading();
   }
   function start() { step = 0; scores = CHARS.map(() => 0); renderQuestion(); }
   start();
