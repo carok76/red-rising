@@ -23,6 +23,8 @@
   --on-surface-variant: #E1BFB6;
   --outline: #A88A82;
   --outline-variant: #59413B;
+  --error: #FF5A4F;
+  --success: #8FD694;
   color-scheme: dark;
 
   --font-display: "Cormorant Garamond", Georgia, serif;
@@ -56,6 +58,8 @@
   --on-surface-variant: #59413B;
   --outline: #8D7169;
   --outline-variant: #E1BFB6;
+  --error: #C0141B;
+  --success: #2E6B34;
   color-scheme: light;
 }
 
@@ -330,6 +334,27 @@ footer { background: var(--surface-lowest); padding: var(--section) 0 var(--gap-
 .result h2 { font-size: 36px; line-height: 42px; font-weight: 700; letter-spacing: .5px; margin: var(--gap-xs) 0 12px; }
 .result p { max-width: 52ch; margin: 0 auto var(--gap-lg); color: var(--on-surface-variant); font-size: 18px; line-height: 28px; }
 
+/* ---------- Newsletter form ---------- */
+.form-card { max-width: 560px; margin: 0 auto; background: var(--surface-container); border-radius: var(--r-xl); padding: 40px; }
+.field { margin-bottom: 20px; }
+.field label { display: block; font-size: 14px; line-height: 20px; font-weight: 600; margin-bottom: 6px; }
+.field input {
+  width: 100%; min-height: 48px; padding: 12px 20px; border-radius: var(--r-full);
+  font: 400 16px/24px var(--font-body); color: var(--on-surface);
+  background: var(--surface-lowest); border: 1px solid var(--outline);
+  transition: border-color var(--state), box-shadow var(--state);
+}
+.field input:hover { border-color: var(--on-surface-variant); }
+.field input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent); }
+.field-error { display: none; margin-top: 6px; padding-left: 20px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--error); }
+.field.invalid input { border-color: var(--error); border-width: 2px; padding: 11px 19px; }
+.field.invalid input:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--error) 30%, transparent); }
+.field.invalid .field-error { display: block; }
+.form-note { margin-top: var(--gap-md); text-align: center; color: var(--on-surface-variant); font-size: 12px; line-height: 16px; letter-spacing: .4px; }
+.form-status { margin-bottom: var(--gap-lg); padding: 12px 20px; border-radius: var(--r-lg); font-weight: 600; border: 1px solid; animation: fade-in var(--enter); }
+.form-status.error { color: var(--error); background: color-mix(in srgb, var(--error) 12%, transparent); }
+.form-status.success { color: var(--success); background: color-mix(in srgb, var(--success) 12%, transparent); }
+
 /* ---------- Motion ---------- */
 .reveal { opacity: 0; transform: translateY(12px); transition: opacity var(--enter), transform var(--enter); }
 .reveal.in { opacity: 1; transform: none; }
@@ -382,7 +407,7 @@ footer { background: var(--surface-lowest); padding: var(--section) 0 var(--gap-
   .card { padding: var(--gap-lg); }
   .char-body { padding: var(--gap-md); }
   .char-grid .char-body h3 { font-size: 22px; line-height: 26px; }
-  .quiz-card { padding: var(--gap-lg); }
+  .quiz-card, .form-card { padding: var(--gap-lg); }
   .book { padding: var(--gap-md); }
   .book .t { font-size: 26px; line-height: 28px; }
   .cookie { flex-direction: column; align-items: stretch; gap: var(--gap-md); }

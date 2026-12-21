@@ -39,7 +39,7 @@
         <div><h4>Product</h4><ul><li><a href="start.html">Begin the Saga</a></li></ul></div>
         <div><h4>Behind the scenes</h4><ul>
           <li><a href="index.html">About</a></li><li><a href="author.html">The Author</a></li>
-          <li><a href="start.html#movie">Press</a></li><li><a href="https://www.piercebrown.com/" target="_blank" rel="noopener">Contact</a></li></ul></div>
+          <li><a href="newsletter.html">Newsletter</a></li><li><a href="https://www.piercebrown.com/" target="_blank" rel="noopener">Contact</a></li></ul></div>
         <div><h4>Resources</h4><ul>
           <li><a href="explore.html">Explore the World</a></li><li><a href="character.html">Character Quiz</a></li>
           <li><a href="start.html">Begin the Saga</a></li></ul></div>

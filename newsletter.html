@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Rising Newsletter | Fan Site Updates</title>
+<meta name="description" content="Sign up for the Red Rising fan site newsletter: news on the books, the movie and new pages.">
+<script>document.documentElement.dataset.theme = localStorage.getItem("rr-theme") || "dark";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Recursive:wght@400..600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:image" content="assets/logo.png">
+</head>
+<body data-page="newsletter">
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">Stay in the know</div>
+      <h1>The Newsletter</h1>
+      <p>News on the books, the movie and this fan site, sent now and then. Unsubscribe any time.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <form class="form-card" id="newsletter" novalidate>
+        <div class="form-status" id="formStatus" role="alert" hidden></div>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="name-error">
+          <p class="field-error" id="name-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="email-error">
+          <p class="field-error" id="email-error"></p>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">Subscribe</button>
+        <p class="form-note">Both fields are required. We only use your email for this newsletter.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+  const form = document.getElementById("newsletter");
+  const status = document.getElementById("formStatus");
+  const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+
+  // Returns the error text for a field, or "" when it is valid.
+  function check(input) {
+    const value = input.value.trim();
+    if (input.name === "name") {
+      if (!value) return "Please enter your name.";
+      if (value.length < 2) return "Your name needs at least 2 characters.";
+    }
+    if (input.name === "email") {
+      if (!value) return "Please enter your email address.";
+      if (!EMAIL.test(value)) return "Please enter a valid email address, like name@example.com.";
+    }
+    return "";
+  }
+
+  function show(input) {
+    const message = check(input);
+    input.setAttribute("aria-invalid", message ? "true" : "false");
+    input.closest(".field").classList.toggle("invalid", !!message);
+    document.getElementById(input.id + "-error").textContent = message;
+    return !message;
+  }
+
+  function setStatus(kind, text) {
+    status.className = "form-status " + kind;
+    status.textContent = text;
+    status.hidden = false;
+  }
+
+  const inputs = [...form.querySelectorAll("input")];
+  inputs.forEach(input => {
+    // Check once the visitor leaves a field, then live while they fix it.
+    input.addEventListener("blur", () => { if (input.value) show(input); });
+    input.addEventListener("input", () => { if (input.closest(".field").classList.contains("invalid")) show(input); });
+  });
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const bad = inputs.filter(input => !show(input));
+    if (bad.length) {
+      setStatus("error", bad.length === 1 ? "Please fix the highlighted field." : "Please fix the " + bad.length + " highlighted fields.");
+      bad[0].focus();
+      return;
+    }
+    // No mailing service is connected yet: this is where the sign-up would be sent.
+    const name = form.name.value.trim();
+    setStatus("success", "Thanks, " + name + "! You're on the list. Hail Reaper.");
+    form.reset();
+    inputs.forEach(input => input.removeAttribute("aria-invalid"));
+  });
+</script>
+<script src="site.js"></script>
+</body>
+</html>
